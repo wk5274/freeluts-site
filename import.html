@@ -125,6 +125,23 @@ footer .links a{color:var(--mut);text-decoration:none;font-weight:650}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:34px}.hero{padding-top:42px}ol.steps.cols3{grid-template-columns:1fr}.ba.wide{aspect-ratio:16/10}}
 @media(max-width:560px){.kick{font-size:10.5px;letter-spacing:.1em}table{min-width:0}td:first-child{white-space:normal}th,td{font-size:13px}.pill{display:block;width:max-content;margin:0 0 6px}.vf-cap{font-size:11.5px}.wrap{padding:0 16px}.cta .btn{flex:1 1 100%;justify-content:center}.final .cta .btn{flex:1 1 100%}th,td{padding:13px 14px}.trustbox{padding:22px}.final{padding:40px 20px}section{padding-top:42px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
+
+/* micro-interactions */
+.btn{position:relative;overflow:hidden}
+.btn svg{transition:transform .2s ease}
+@media(hover:hover){.btn:hover svg{transform:translateY(1px)}.btn.ghost:hover svg{transform:translateX(2px)}}
+.btn.solid::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);transition:left .55s ease}
+@media(hover:hover){.btn.solid:hover::after{left:120%}}
+.btn .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(26,18,5,.25);border-top-color:#1a1205;animation:sp .7s linear infinite;flex:0 0 16px}
+.btn.ghost .spin{border-color:rgba(246,241,231,.25);border-top-color:var(--ink)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+details p{animation:faq .28s ease}
+@keyframes faq{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--ink);color:#141310;font-size:14px;font-weight:700;padding:11px 20px;border-radius:99px;box-shadow:0 16px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:99;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
 <title>Blackmagic Cam LUT 导入教程 - 33 格点直出 5 步 | 小小西兰花</title><meta name="description" content="Blackmagic Cam 导入 Apple Log 2 LUT 五步教程：监看与烧录区别、防坑提醒，免费 LUT 领取入口。"><link rel="canonical" href="https://luts.loc.cc/import/">
 <meta property="og:title" content="Blackmagic Cam LUT 导入教程 - 33 格点直出 5 步"><meta property="og:description" content="Blackmagic Cam 导入 Apple Log 2 LUT 五步教程：监看与烧录区别、防坑提醒，免费 LUT 领取入口。"><meta property="og:url" content="https://luts.loc.cc/import/"><meta property="og:image" content="https://freeluts.cv/img/dusk-after.jpg">
@@ -134,4 +151,26 @@ footer .links a{color:var(--mut);text-decoration:none;font-weight:650}
 <footer><p class="links"><a href="https://luts.loc.cc/">主站 luts.loc.cc</a> · <a href="https://github.com/wk5274/iphone-cinematic-guide">GitHub 开源指南</a></p>最后更新：2026-12-19<br>同款 LUT 免费分享 · 抖音 @小小西兰花（22564633707）· 小红书 wk5274</footer></main><script>
 document.querySelectorAll('.ba').forEach(function(b){var r=b.querySelector('input');r.addEventListener('input',function(){b.style.setProperty('--x',r.value+'%')})});
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.08});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else{document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
-</script></body></html>
+</script>
+<script>
+(function(){
+  var toast=document.createElement('div');toast.id='toast';document.body.appendChild(toast);
+  var timer;
+  function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},2600)}
+  document.querySelectorAll('a.btn[href*="pan.quark.cn"],a.btn[href*="pan.baidu.com"],a.btn[href*="mypikpak.com"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(a.dataset.busy)return;a.dataset.busy='1';
+      var s=document.createElement('span');s.className='spin';a.prepend(s);
+      if(a.href.indexOf('baidu')>-1&&navigator.clipboard){navigator.clipboard.writeText('8888').catch(function(){})}
+      show(a.href.indexOf('baidu')>-1?'提取码 8888 已复制，正在打开百度网盘':'正在打开网盘，保存后导入 Blackmagic Cam 即可');
+      setTimeout(function(){s.remove();delete a.dataset.busy},2400);
+    });
+  });
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+  document.querySelectorAll('.rv,section,ol.steps li,details').forEach(function(el){
+    if(!el.classList.contains('rv'))el.classList.add('rv');
+    if(io)io.observe(el);else el.classList.add('in');
+  });
+})();
+</script>
+</body></html>
